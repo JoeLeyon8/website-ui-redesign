@@ -2,7 +2,7 @@
 
 A case study in auditing a cluttered small-business website and redesigning its interface for clarity, structure and visual appeal.
 
-**Live demo:** https://YOUR-USERNAME.github.io/website-redesign-case-study/
+
 
 ## Overview
 The original homepage had no clear hierarchy, eight low-contrast navigation links, five unrelated fonts, clashing colors and weak calls to action. I audited it, defined a small design system, and rebuilt the page.
