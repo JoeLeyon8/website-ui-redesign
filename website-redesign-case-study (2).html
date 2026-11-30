@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaveri Bake House: Website UI Redesign Case Study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FCFCFA;--fg:#17224D;--mut:#4A5272;--line:#D9DCE6;--card:#FFFFFF;--acc:#E8A317;--mint:#DCEBE3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101630;--fg:#EEF0F8;--mut:#B3B9D1;--line:#2A3260;--card:#171E40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101630;--fg:#EEF0F8;--mut:#B3B9D1;--line:#2A3260;--card:#171E40;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "DM Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:48px 20px 80px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem);max-width:18ch}
+h2{font-size:1.7rem;margin:64px 0 12px}
+h3{font-size:1.15rem;margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+.lead{font-size:1.15rem;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:24px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.95rem}
+.meta b{display:block;font-weight:700}
+.note{background:var(--mint);color:#17224D;padding:12px 16px;border-radius:6px;font-size:.95rem;max-width:68ch}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin:20px 0}
+.frame>.bar{padding:8px 14px;font-size:.85rem;color:var(--mut);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.sw{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.9rem;background:var(--card)}
+.sw i{display:block;height:64px}
+.sw span{display:block;padding:8px 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}
+.stats div{border-left:3px solid var(--acc);padding:4px 14px}
+.stats b{display:block;font-family:"Young Serif",Georgia,serif;font-size:1.5rem;font-weight:400}
+ul{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px;max-width:68ch}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+
+/* BEFORE mock: deliberately poor */
+.old{background:#FFFF99;color:#FF9900;font-family:"Times New Roman",serif;text-align:center;padding:6px;min-width:0}
+.old .nav{background:#fff;font:11px Arial,sans-serif;color:#BBB;padding:4px;word-spacing:10px}
+.old .ban{background:#FF0000;color:#00FF00;font:bold 22px "Comic Sans MS","Comic Sans",cursive;padding:10px;margin:4px 0}
+.old h4{font:28px Impact,sans-serif;color:#0000FF;margin:6px 0}
+.old p{font:12px "Courier New",monospace;color:#FF9900;margin:4px 10px;max-width:none}
+.old .btn{display:inline-block;background:#00FF00;color:#FFFF00;font:bold 11px Arial;padding:3px 6px;border:3px outset #f0f;margin:4px}
+.old .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.old .grid span{background:#FF0000;color:#FFFF99;font:10px Arial;padding:14px 6px;width:23%}
+.pins li b{color:#B3261E}
+@media(prefers-color-scheme:dark){.pins li b{color:#FF8A80}}
+
+/* AFTER mock: the new design system */
+.new{background:#FCFCFA;color:#17224D;font:16px/1.55 "DM Sans",system-ui,sans-serif}
+.new p{max-width:none}
+.new header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:16px 24px;border-bottom:1px solid #D9DCE6}
+.new .logo{font:1.15rem "Young Serif",Georgia,serif}
+.new nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem}
+.new nav a{color:#17224D;text-decoration:none;padding:6px 0}
+.new nav a.on{border-bottom:2px solid #E8A317;font-weight:700}
+.new .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:40px 24px;align-items:center}
+.new .hero h4{font:clamp(1.7rem,4vw,2.5rem)/1.15 "Young Serif",Georgia,serif;margin:0 0 12px}
+.new .cta{display:inline-block;background:#E8A317;color:#17224D;font-weight:700;padding:12px 22px;border-radius:6px;text-decoration:none}
+.new .cta:focus-visible{outline:3px solid #17224D;outline-offset:2px}
+.new .plate{background:#17224D;color:#FCFCFA;border-radius:12px;padding:24px;min-height:180px;display:flex;flex-direction:column;justify-content:flex-end}
+.new .plate b{font:1.3rem "Young Serif",Georgia,serif;font-weight:400}
+.new .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 24px 24px}
+.new .menu div{border-top:3px solid #E8A317;padding-top:10px}
+.new .menu b{display:block}
+.new .menu span{color:#4A5272;font-size:.92rem}
+.new footer{background:#DCEBE3;padding:16px 24px;font-size:.95rem;display:flex;flex-wrap:wrap;gap:6px 28px}
+@media(max-width:700px){.new .hero,.new .menu{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Kaveri Bake House: a website UI redesign</h1>
+<p class="lead">A case study in auditing a cluttered small-business site and rebuilding its interface around clear hierarchy, simple navigation and a restrained color system.</p>
+<div class="meta">
+<div><b>Project type</b>UI audit and redesign</div>
+<div><b>Subject</b>Neighborhood bakery site (sample)</div>
+<div><b>Focus</b>Layout, navigation, color, type, mobile</div>
+<div><b>Deliverables</b>Audit, design system, redesigned page</div>
+</div>
+<p class="note" style="margin-top:20px">The bakery is a fictional sample site built to show the full process. The same steps apply to any real site you swap in.</p>
+
+<h2>1. The original site</h2>
+<p>The old homepage tries to say everything at once. Nothing leads the eye, the menu is buried, and the main action (ordering) looks like every other element.</p>
+<div class="frame" role="img" aria-label="Mock of the original cluttered bakery homepage with clashing colors and fonts">
+<div class="bar">Before: kavericakes-home.html</div>
+<div class="old">
+<div class="nav">Home About&nbsp;Us Our&nbsp;Story Products Menu Gallery Offers Contact</div>
+<div class="ban">WELCOME TO KAVERI BAKE HOUSE!!! BEST CAKES IN CHENNAI!!!</div>
+<h4>Cakes, Puffs, Bread, Biscuits &amp; More</h4>
+<p>We have been baking since 1998 and we are the number one bakery in the area. Our cakes are fresh. Call us for birthday cakes, plum cakes, puffs and bread. Click here to know more about us. Click here for offers.</p>
+<span class="btn">click here</span><span class="btn">order</span>
+<div class="grid"><span>Plum cake</span><span>Veg puff</span><span>Milk bread</span><span>Rusk</span><span>Brownie</span><span>Cookies</span><span>Black Forest</span><span>Samosa</span></div>
+<p>Open 6am to 10pm. Phone 044 0000 0000. Email us. Follow us. Visit us.</p>
+</div>
+</div>
+<h3>Problems spotted</h3>
+<ul class="pins">
+<li><b>No visual hierarchy.</b> The banner, headline and body copy all compete at similar weight, and everything is centered.</li>
+<li><b>Navigation overload.</b> Eight links in tiny light gray text (about 1.9:1 contrast), with &ldquo;About Us&rdquo; and &ldquo;Our Story&rdquo; overlapping and no link to order.</li>
+<li><b>Clashing color.</b> Red, lime, yellow, blue and orange are used with no system. Orange text on pale yellow is only about 2:1.</li>
+<li><b>Five typefaces.</b> Comic Sans, Times, Impact, Courier and Arial give the page no consistent voice.</li>
+<li><b>Weak calls to action.</b> Two &ldquo;click here&rdquo; links and a tiny Order button that blends in.</li>
+<li><b>Not built for mobile.</b> Fixed narrow product tiles and 11px navigation text are hard to tap or read on a phone.</li>
+</ul>
+
+<h2>2. Audit and fixes</h2>
+<p>Each problem is tied to a UI principle and a specific fix.</p>
+<div class="scroll"><table>
+<thead><tr><th>Area</th><th>Problem</th><th>Principle</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Layout</td><td>Everything centered, same weight, no focal point</td><td>Visual hierarchy, proximity</td><td>One hero with a headline, one action and one supporting block; left-aligned text; menu below</td></tr>
+<tr><td>Navigation</td><td>8 labels, unclear, low contrast</td><td>Hick&rsquo;s law, recognition over recall</td><td>4 labels (Menu, Order, Visit, Our story) with the current page marked</td></tr>
+<tr><td>Color</td><td>6+ unrelated colors, poor contrast</td><td>Limited palette, WCAG AA (4.5:1)</td><td>Ink blue, turmeric accent, white and mint neutrals; body text reaches over 14:1</td></tr>
+<tr><td>Typography</td><td>5 fonts, 11 to 12px body</td><td>Consistency, readable scale</td><td>2 families: Young Serif for headings, DM Sans for body at 16px with 1.55 line height</td></tr>
+<tr><td>Calls to action</td><td>&ldquo;Click here&rdquo; repeated</td><td>One primary action, descriptive labels</td><td>Single turmeric button: &ldquo;Order for pickup&rdquo;. Ink text on turmeric is about 7:1</td></tr>
+<tr><td>Content</td><td>Wall of text, product names as tiles</td><td>Scannability</td><td>Short copy; three named menu groups with a one-line description each</td></tr>
+<tr><td>Mobile</td><td>Fixed-width tiles, tiny tap targets</td><td>Responsive layout, touch size</td><td>Single-column stacking below 700px, links with padded hit areas</td></tr>
+</tbody></table></div>
+
+<h2>3. Design system</h2>
+<p>A small set of tokens keeps every decision consistent. The palette is built from the bakery&rsquo;s own materials: turmeric, banana leaf and indigo ink.</p>
+<div class="pal">
+<div class="sw"><i style="background:#17224D"></i><span><b>Ink</b><br>#17224D text, buttons</span></div>
+<div class="sw"><i style="background:#E8A317"></i><span><b>Turmeric</b><br>#E8A317 primary action</span></div>
+<div class="sw"><i style="background:#FCFCFA"></i><span><b>Page</b><br>#FCFCFA background</span></div>
+<div class="sw"><i style="background:#DCEBE3"></i><span><b>Leaf mint</b><br>#DCEBE3 footer, notes</span></div>
+<div class="sw"><i style="background:#4A5272"></i><span><b>Slate</b><br>#4A5272 secondary text</span></div>
+</div>
+<div class="two">
+<div><h3>Type</h3><p><span style="font-family:'Young Serif',Georgia,serif;font-size:1.4rem">Young Serif</span> for headings. <b>DM Sans</b> for body, navigation and buttons. Scale: 16, 20, 28, 40px.</p></div>
+<div><h3>Spacing and shape</h3><p>An 8px spacing scale (8, 16, 24, 40). One 6px corner radius on buttons, 12px on large panels. Left-aligned text with lines under 70 characters.</p></div>
+</div>
+
+<h2>4. The redesigned page</h2>
+<p>The new page has a clear order: where am I, what is this, what do I do, what can I get, where is it. Resize the window to see it stack on mobile.</p>
+<div class="frame">
+<div class="bar">After: kaveri-home-v2.html</div>
+<div class="new">
+<header><span class="logo">Kaveri Bake House</span>
+<nav aria-label="Main"><a href="#" class="on" aria-current="page">Menu</a><a href="#">Order</a><a href="#">Visit</a><a href="#">Our story</a></nav></header>
+<div class="hero">
+<div><h4>Fresh bread and cakes, baked since 1998</h4><p>Order online and collect from our Adyar shop. Most orders are ready within 30 minutes.</p><a class="cta" href="#">Order for pickup</a></div>
+<div class="plate"><b>Today&rsquo;s bake</b><span>Milk bread, veg puffs and plum cake, out of the oven by 7am.</span></div>
+</div>
+<div class="menu">
+<div><b>Cakes</b><span>Birthday, plum and black forest, made to order</span></div>
+<div><b>Breads</b><span>Milk bread, buns and rusk, baked daily</span></div>
+<div><b>Savories</b><span>Veg puffs, samosas and sandwiches</span></div>
+</div>
+<footer><span>Open daily, 6am to 10pm</span><span>044 0000 0000</span><span>12 Lattice Bridge Rd, Adyar</span></footer>
+</div>
+</div>
+
+<h2>5. Results</h2>
+<div class="stats">
+<div><b>8 to 4</b>navigation links</div>
+<div><b>5 to 2</b>typefaces</div>
+<div><b>1.9:1 to 14:1+</b>nav and body text contrast</div>
+<div><b>3 to 1</b>competing buttons, now one clear action</div>
+</div>
+<ul>
+<li><b>Hierarchy:</b> the hero, menu and footer each have one job and read in order.</li>
+<li><b>Accessibility:</b> contrast meets WCAG AA throughout, keyboard focus is visible, and the current page is marked in the navigation.</li>
+<li><b>Consistency:</b> color, type and spacing all come from one small token set, so new pages will match.</li>
+<li><b>Mobile:</b> content stacks to one column with comfortable tap targets.</li>
+</ul>
+<h3>Next steps if this were a live project</h3>
+<ul>
+<li>Test the new navigation with five users and check whether they find the menu and order button quickly.</li>
+<li>Replace the placeholder plate with real product photography.</li>
+<li>Build the Order and Visit pages from the same tokens.</li>
+</ul>
+</main>
+</body>
+</html>
